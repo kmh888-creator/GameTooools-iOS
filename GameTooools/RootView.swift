@@ -1,0 +1,32 @@
+import SwiftUI
+
+/// 底部胶囊栏的一项（后续加工具只需往 tabs 里加一条）
+struct ToolTab: Identifiable, Hashable {
+    let id: String
+    let title: String
+    let systemImage: String
+}
+
+struct RootView: View {
+    @StateObject private var store = PriceStore()
+    @State private var selection = "price"
+
+    private let tabs: [ToolTab] = [
+        ToolTab(id: "price", title: "物价", systemImage: "tag")
+    ]
+
+    var body: some View {
+        NavigationStack {
+            PriceListView(store: store)
+        }
+        .background(Color(.systemGroupedBackground))
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            CapsuleTabBar(tabs: tabs, selection: $selection)
+        }
+        .tint(.accentColor)
+    }
+}
+
+#Preview {
+    RootView()
+}
