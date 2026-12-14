@@ -9,7 +9,9 @@ struct ToolTab: Identifiable, Hashable {
 
 struct RootView: View {
     @StateObject private var store = PriceStore()
+    @StateObject private var catalogStore = CatalogStore()
     @State private var selection = "price"
+    @State private var gameMode: GameMode = .custom
 
     private let tabs: [ToolTab] = [
         ToolTab(id: "price", title: "物价", systemImage: "tag")
@@ -17,7 +19,16 @@ struct RootView: View {
 
     var body: some View {
         NavigationStack {
-            PriceListView(store: store)
+            switch gameMode {
+            case .custom:
+                PriceListView(store: store) { mode in
+                    gameMode = mode
+                }
+            case .simcity:
+                CatalogView(store: catalogStore) { mode in
+                    gameMode = mode
+                }
+            }
         }
         .background(Color(.systemGroupedBackground))
         .safeAreaInset(edge: .bottom, spacing: 0) {
