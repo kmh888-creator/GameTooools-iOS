@@ -12,6 +12,14 @@ struct CatalogItem: Identifiable, Codable, Hashable {
     let maxPrice: Int?
     let materials: String?
 
+    // JSON 中价格键名为 default / max（default 是 Swift 保留字，不能直接做属性名），
+    // 必须显式映射，否则可选字段静默解码为 nil，界面会全部显示“—”。
+    enum CodingKeys: String, CodingKey {
+        case id, name, nameZh, category, minutes, materials
+        case defaultPrice = "default"
+        case maxPrice = "max"
+    }
+
     var displayZh: String { nameZh?.isEmpty == false ? nameZh! : name }
     var displayCategory: String { category?.isEmpty == false ? category! : "其他" }
     var displayMaterials: String { materials ?? "" }
@@ -45,10 +53,12 @@ final class CatalogStore: ObservableObject {
     func load() {
         loading = true
         Task {
+            // 先显示内置数据，无网 / 网络受限也能立刻看到完整物价。
             let bundled = Self.loadBundled()
             catalog = bundled
             loading = false
 
+            // 联网时再尝试静默更新；失败沿用内置数据，不弹错、不阻塞界面。
             if let remote = await loadRemote(), !remote.items.isEmpty {
                 catalog = remote
                 remoteUpdated = true
