@@ -2,6 +2,7 @@ import SwiftUI
 
 struct PriceListView: View {
     @ObservedObject var store: PriceStore
+    let onSwitchGame: (GameMode) -> Void
 
     @State private var query = ""
     @State private var selectedCategory: String?
@@ -63,6 +64,9 @@ struct PriceListView: View {
             prompt: "搜索物品名称"
         )
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                GameSwitchMenu(current: .custom, onSelect: onSwitchGame)
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     showingCategories = true
@@ -225,6 +229,6 @@ struct PriceListView: View {
 
 #Preview {
     NavigationStack {
-        PriceListView(store: PriceStore())
+        PriceListView(store: PriceStore(), onSwitchGame: { _ in })
     }
 }
