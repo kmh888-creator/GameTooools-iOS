@@ -61,7 +61,7 @@ enum VideoError: LocalizedError {
         switch self {
         case .bilibiliBlocked(let m): return m
         case .youtubeUnreachable:
-            return "无法连接 YouTube 数据源。该平台通常需要境外网络，请确认网络后重试，或用内置浏览器直接打开 YouTube 搜索。"
+            return "YouTube 已改为直接打开官方网页，不再使用中转数据源。若当前网络无法打开 youtube.com，请更换网络后再试，或切回 B站。"
         }
     }
 
@@ -74,14 +74,6 @@ enum VideoError: LocalizedError {
 final class VideoRepository {
     private let ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) " +
         "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
-
-    private let invidiousHosts = [
-        "https://yewtu.be",
-        "https://invidious.nerdvpn.de",
-        "https://inv.nadeko.net",
-        "https://invidious.privacyredirect.com",
-        "https://iv.ggtyler.dev"
-    ]
 
     func search(_ platform: VideoPlatform, keyword: String) async throws -> [VideoItem] {
         switch platform {
@@ -111,7 +103,7 @@ final class VideoRepository {
         }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if trimmed.hasPrefix("<") || trimmed.isEmpty {
-            throw VideoError.bilibiliBlocked("B站触发了安全验证，请稍后重试，或改用内置浏览器打开")
+            throw VideoError.bilibiliBlocked("B站触发了安全验证，请稍后重试，或改用浏览器打开")
         }
         guard let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw VideoError.bilibiliBlocked("B站返回数据无法解析，可能触发了风控")
@@ -152,52 +144,10 @@ final class VideoRepository {
         return d["b_3"] as? String
     }
 
-    // YouTube via Invidious
+    // YouTube：不再使用公共 Invidious 中转解析（实例不稳定，受限网络下也常不可达）。
+    // 与 B站风控兜底一致：直接提示并由用户打开官方网页搜索。
     private func searchYouTube(_ keyword: String) async throws -> [VideoItem] {
-        let encoded = keyword.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? keyword
-
-        for host in invidiousHosts {
-            guard let url = URL(string: "\(host)/api/v1/search?q=\(encoded)&type=video&page=1") else { continue }
-            var req = URLRequest(url: url)
-            req.timeoutInterval = 8
-            req.setValue(ua, forHTTPHeaderField: "User-Agent")
-            req.setValue("\(host)/", forHTTPHeaderField: "Referer")
-            do {
-                let (data, resp) = try await URLSession.shared.data(for: req)
-                guard (resp as? HTTPURLResponse)?.statusCode == 200,
-                      let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]]
-                else { continue }
-
-                let items: [VideoItem] = arr.compactMap { o in
-                    guard let videoId = o["videoId"] as? String, !videoId.isEmpty else { return nil }
-                    return VideoItem(
-                        id: videoId,
-                        title: o["title"] as? String ?? "未命名视频",
-                        author: o["author"] as? String ?? "未知频道",
-                        cover: pickThumb(host, o["videoThumbnails"] as? [[String: Any]]),
-                        duration: formatSeconds(o["lengthSeconds"]),
-                        views: formatCount(o["viewCount"]),
-                        published: o["publishedText"] as? String ?? "",
-                        url: "https://www.youtube.com/watch?v=\(videoId)",
-                        platform: .youtube
-                    )
-                }
-                if !items.isEmpty { return items }
-            } catch {
-                continue
-            }
-        }
         throw VideoError.youtubeUnreachable
-    }
-
-    private func pickThumb(_ host: String, _ thumbs: [[String: Any]]?) -> String {
-        guard let thumbs, !thumbs.isEmpty else { return "" }
-        let urls = thumbs.compactMap { $0["url"] as? String }.filter { !$0.isEmpty }
-        guard let raw = urls.last ?? urls.first else { return "" }
-        if raw.hasPrefix("//") { return "https:" + raw }
-        if raw.hasPrefix("http") { return raw }
-        if raw.hasPrefix("/") { return host + raw }
-        return host + "/" + raw
     }
 
     // helpers
@@ -226,17 +176,6 @@ final class VideoRepository {
         if n >= 100_000_000 { return String(format: "%.1f亿", Double(n) / 100_000_000) }
         if n >= 10_000 { return String(format: "%.1f万", Double(n) / 10_000) }
         return "\(n)"
-    }
-
-    private func formatSeconds(_ value: Any?) -> String {
-        let sec: Int64
-        if let x = value as? Int64 { sec = x }
-        else if let x = value as? Int { sec = Int64(x) }
-        else { return "" }
-        if sec <= 0 { return "" }
-        let h = sec / 3600, m = (sec % 3600) / 60, s = sec % 60
-        if h > 0 { return String(format: "%d:%02d:%02d", h, m, s) }
-        return String(format: "%d:%02d", m, s)
     }
 }
 
@@ -370,8 +309,8 @@ struct VideoFeedView: View {
                     }
                     .padding(.horizontal, 16)
                     Text(store.platform == .youtube
-                         ? "结果来自 YouTube 公共镜像搜索，需境外网络；版权归原作者所有。"
-                         : "结果来自 B站实时搜索；版权归原作者所有，点击在内置浏览器打开。")
+                         ? "YouTube 需在可访问其官网的网络下使用；点击将打开官方网页。"
+                         : "结果来自 B站实时搜索；版权归原作者所有，点击在系统浏览器打开。")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                         .padding(.vertical, 12)
@@ -405,12 +344,12 @@ struct VideoFeedView: View {
                 }
                 .buttonStyle(.borderedProminent)
                 Button { onOpenURL(store.searchURL()) } label: {
-                    Label("浏览器打开搜索", systemImage: "safari")
+                    Label("打开官方网页搜索", systemImage: "safari")
                 }
                 .buttonStyle(.bordered)
             }
             if store.isYouTubeIssue {
-                Text("YouTube 需在可访问境外网络的环境下加载；也可切换回 B站。")
+                Text("YouTube 需在可访问其官网的网络下使用；也可切换回 B站。")
                     .font(.caption2).foregroundStyle(.secondary)
             }
             Spacer()
