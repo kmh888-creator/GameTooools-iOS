@@ -2,18 +2,26 @@ import SwiftUI
 
 private enum WikiMode: String {
     case wiki
-    case guide
+    case video
 }
 
-/// 「百科与攻略」：右上角在百科条目与攻略信息流之间切换。
+private struct OpenURL: Identifiable {
+    let id = UUID()
+    let url: String
+}
+
+/// 「百科与攻略」：右上角在百科条目与实时视频攻略之间切换；
+/// 视频源可在右上角切换 B站 / YouTube，YouTube 需境外网络并先提示。
 struct WikiView: View {
     @ObservedObject var store: WikiStore
-    @StateObject private var guideStore = GuideStore()
+    @StateObject private var videoStore = VideoStore()
 
     @State private var mode: WikiMode = .wiki
     @State private var query = ""
     @State private var selectedCategory: String?
-    @State private var openGuide: GuideEntry?
+    @State private var openURL: OpenURL?
+    @State private var showYtAlert = false
+    @State private var ytConfirmed = false
 
     private var entries: [WikiEntry] { store.doc?.entries ?? [] }
 
@@ -41,8 +49,12 @@ struct WikiView: View {
 
     var body: some View {
         Group {
-            if mode == .guide {
-                GuideView(store: guideStore) { entry in openGuide = entry }
+            if mode == .video {
+                VideoFeedView(
+                    store: videoStore,
+                    onOpenVideo: { item in openURL = OpenURL(url: item.url) },
+                    onOpenURL: { url in openURL = OpenURL(url: url) }
+                )
             } else if store.loading && store.doc == nil {
                 ProgressView("正在载入百科…")
             } else if store.doc == nil {
@@ -59,23 +71,53 @@ struct WikiView: View {
             }
         }
         .navigationBarTitleDisplayMode(.large)
-        .navigationTitle("百科与攻略")
+        .navigationTitle(mode == .video ? "视频攻略" : "百科与攻略")
         .searchable(text: $query, prompt: "搜索条目 / 标签 / 分类")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 WikiSwitchMenu()
             }
-            ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    mode = mode == .wiki ? .guide : .wiki
-                } label: {
-                    Label(mode == .wiki ? "攻略" : "百科",
-                          systemImage: mode == .wiki ? "square.grid.2x2" : "book")
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if mode == .video {
+                    Menu {
+                        Button {
+                            videoStore.selectPlatform(.bilibili)
+                        } label: {
+                            Label("B站（国内直连）", systemImage: "tv")
+                        }
+                        Button {
+                            if ytConfirmed {
+                                videoStore.selectPlatform(.youtube)
+                            } else {
+                                showYtAlert = true
+                            }
+                        } label: {
+                            Label("YouTube（需境外网络）", systemImage: "play.rectangle")
+                        }
+                    } label: {
+                        HStack(spacing: 4) {
+                            Text(videoStore.platform == .youtube ? "YouTube" : "B站")
+                                .font(.subheadline.weight(.semibold))
+                            Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
+                        }
+                    }
+                    Button("百科") { mode = .wiki }
+                } else {
+                    Button("攻略") { mode = .video }
                 }
             }
         }
-        .sheet(item: $openGuide) { entry in
-            BrowserScreen(urlString: entry.url) { openGuide = nil }
+        .alert("切换到 YouTube", isPresented: $showYtAlert) {
+            Button("取消", role: .cancel) {}
+            Button("仍要切换") {
+                ytConfirmed = true
+                videoStore.selectPlatform(.youtube)
+            }
+        } message: {
+            Text("YouTube 数据源与封面需要在可访问境外网络的环境下加载，当前网络可能无法显示内容。是否仍要切换？")
+        }
+        .sheet(item: $openURL) { box in
+            BrowserScreen(urlString: box.url) { openURL = nil }
         }
         .onChange(of: categories) { _, newValue in
             if let selected = selectedCategory, !newValue.contains(selected) {
