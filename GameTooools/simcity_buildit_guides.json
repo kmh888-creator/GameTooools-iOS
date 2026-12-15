@@ -1,0 +1,50 @@
+{
+  "game": "SimCity BuildIt",
+  "gameZh": "模拟城市：我是市长（国际版）",
+  "version": 1,
+  "updated": "2026-12-15",
+  "source": "聚合社区攻略与平台入口链接，条目为只读参考；具体内容以对应平台页面为准。",
+  "sourceUrl": "",
+  "guides": [
+    {
+      "id": "ea-forum",
+      "title": "EA 官方玩家论坛",
+      "platform": "论坛",
+      "tag": "官方讨论",
+      "summary": "官方讨论区的版本反馈、玩法交流与玩家心得，可按版块浏览最新讨论。",
+      "url": "https://forums.ea.com/discussions/simcity-buildit-en/"
+    },
+    {
+      "id": "levelwinner-guide",
+      "title": "LevelWinner 新手攻略",
+      "platform": "攻略站",
+      "tag": "入门布局",
+      "summary": "城市布局、生产安排、灾难挑战与常见误区的英文图文指南。",
+      "url": "https://www.levelwinner.com/simcity-buildit-beginners-guide-tips-tricks-strategies/"
+    },
+    {
+      "id": "atwiki",
+      "title": "日文玩家 Wiki",
+      "platform": "百科站",
+      "tag": "配方表",
+      "summary": "物品配方、生产时间与建筑数据的日文整理表，可对照参考。",
+      "url": "https://w.atwiki.jp/simcitybuildit/"
+    },
+    {
+      "id": "bilibili-search",
+      "title": "Bilibili 视频合集",
+      "platform": "视频",
+      "tag": "视频攻略",
+      "summary": "站内搜索 SimCity BuildIt 的视频攻略与实况入口，结果随平台更新。",
+      "url": "https://search.bilibili.com/all?keyword=SimCity%20BuildIt"
+    },
+    {
+      "id": "youtube-search",
+      "title": "YouTube 视频搜索",
+      "platform": "视频",
+      "tag": "外文视频",
+      "summary": "英文实况与技巧视频的搜索入口，内容由平台提供。",
+      "url": "https://www.youtube.com/results?search_query=SimCity+BuildIt"
+    }
+  ]
+}

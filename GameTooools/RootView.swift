@@ -16,7 +16,7 @@ struct RootView: View {
 
     private let tabs: [ToolTab] = [
         ToolTab(id: "price", title: "物价", systemImage: "tag"),
-        ToolTab(id: "wiki", title: "百科", systemImage: "book")
+        ToolTab(id: "wiki", title: "百科攻略", systemImage: "book")
     ]
 
     var body: some View {
