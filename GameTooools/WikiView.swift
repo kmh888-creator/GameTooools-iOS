@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private enum WikiMode: String {
     case wiki
@@ -11,7 +12,7 @@ private struct OpenURL: Identifiable {
 }
 
 /// 「百科与攻略」：右上角在百科条目与实时视频攻略之间切换；
-/// 视频源可在右上角切换 B站 / YouTube，YouTube 需境外网络并先提示。
+/// 视频点击直接用 Safari 打开官方网页；YouTube 需可访问其官网的网络并先提示。
 struct WikiView: View {
     @ObservedObject var store: WikiStore
     @StateObject private var videoStore = VideoStore()
@@ -52,8 +53,8 @@ struct WikiView: View {
             if mode == .video {
                 VideoFeedView(
                     store: videoStore,
-                    onOpenVideo: { item in openURL = OpenURL(url: item.url) },
-                    onOpenURL: { url in openURL = OpenURL(url: url) }
+                    onOpenVideo: { item in openInSafari(item.url) },
+                    onOpenURL: { url in openInSafari(url) }
                 )
             } else if store.loading && store.doc == nil {
                 ProgressView("正在载入百科…")
@@ -114,7 +115,7 @@ struct WikiView: View {
                 videoStore.selectPlatform(.youtube)
             }
         } message: {
-            Text("YouTube 数据源与封面需要在可访问境外网络的环境下加载，当前网络可能无法显示内容。是否仍要切换？")
+            Text("YouTube 网页需要在可访问境外网络的环境下打开；当前网络可能无法访问。是否仍要切换？")
         }
         .sheet(item: $openURL) { box in
             BrowserScreen(urlString: box.url) { openURL = nil }
@@ -124,6 +125,11 @@ struct WikiView: View {
                 selectedCategory = nil
             }
         }
+    }
+
+    private func openInSafari(_ urlString: String) {
+        guard let url = URL(string: urlString) else { return }
+        UIApplication.shared.open(url)
     }
 
     private var wikiContent: some View {
