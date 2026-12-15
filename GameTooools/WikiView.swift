@@ -1,11 +1,19 @@
 import SwiftUI
 
-/// 只读游戏百科（SimCity BuildIt）。内置攻略 JSON，可被远程静默更新；不提供编辑能力。
+private enum WikiMode: String {
+    case wiki
+    case guide
+}
+
+/// 「百科与攻略」：右上角在百科条目与攻略信息流之间切换。
 struct WikiView: View {
     @ObservedObject var store: WikiStore
+    @StateObject private var guideStore = GuideStore()
 
+    @State private var mode: WikiMode = .wiki
     @State private var query = ""
     @State private var selectedCategory: String?
+    @State private var openGuide: GuideEntry?
 
     private var entries: [WikiEntry] { store.doc?.entries ?? [] }
 
@@ -33,7 +41,9 @@ struct WikiView: View {
 
     var body: some View {
         Group {
-            if store.loading && store.doc == nil {
+            if mode == .guide {
+                GuideView(store: guideStore) { entry in openGuide = entry }
+            } else if store.loading && store.doc == nil {
                 ProgressView("正在载入百科…")
             } else if store.doc == nil {
                 ContentUnavailableView {
@@ -45,16 +55,27 @@ struct WikiView: View {
                         .buttonStyle(.bordered)
                 }
             } else {
-                listContent
+                wikiContent
             }
         }
         .navigationBarTitleDisplayMode(.large)
-        .navigationTitle("游戏百科")
+        .navigationTitle("百科与攻略")
         .searchable(text: $query, prompt: "搜索条目 / 标签 / 分类")
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
                 WikiSwitchMenu()
             }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    mode = mode == .wiki ? .guide : .wiki
+                } label: {
+                    Label(mode == .wiki ? "攻略" : "百科",
+                          systemImage: mode == .wiki ? "square.grid.2x2" : "book")
+                }
+            }
+        }
+        .sheet(item: $openGuide) { entry in
+            BrowserScreen(urlString: entry.url) { openGuide = nil }
         }
         .onChange(of: categories) { _, newValue in
             if let selected = selectedCategory, !newValue.contains(selected) {
@@ -63,7 +84,7 @@ struct WikiView: View {
         }
     }
 
-    private var listContent: some View {
+    private var wikiContent: some View {
         List {
             Section {
                 ScrollView(.horizontal, showsIndicators: false) {
