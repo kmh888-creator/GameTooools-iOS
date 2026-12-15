@@ -43,3 +43,5 @@ schemes:
       config: Debug
     archive:
       config: Release
+
+# CI retry: previous run failed to acquire a macOS runner (infra error), not a build error.
