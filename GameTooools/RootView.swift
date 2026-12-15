@@ -10,23 +10,29 @@ struct ToolTab: Identifiable, Hashable {
 struct RootView: View {
     @StateObject private var store = PriceStore()
     @StateObject private var catalogStore = CatalogStore()
+    @StateObject private var wikiStore = WikiStore()
     @State private var selection = "price"
     @State private var gameMode: GameMode = .custom
 
     private let tabs: [ToolTab] = [
-        ToolTab(id: "price", title: "物价", systemImage: "tag")
+        ToolTab(id: "price", title: "物价", systemImage: "tag"),
+        ToolTab(id: "wiki", title: "百科", systemImage: "book")
     ]
 
     var body: some View {
         NavigationStack {
-            switch gameMode {
-            case .custom:
-                PriceListView(store: store) { mode in
-                    gameMode = mode
-                }
-            case .simcity:
-                CatalogView(store: catalogStore) { mode in
-                    gameMode = mode
+            if selection == "wiki" {
+                WikiView(store: wikiStore)
+            } else {
+                switch gameMode {
+                case .custom:
+                    PriceListView(store: store) { mode in
+                        gameMode = mode
+                    }
+                case .simcity:
+                    CatalogView(store: catalogStore) { mode in
+                        gameMode = mode
+                    }
                 }
             }
         }
