@@ -2,79 +2,610 @@
   "game": "SimCity BuildIt",
   "gameZh": "模拟城市：我是市长（国际版）",
   "version": 1,
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "source": "EA 官方论坛玩家整理 + Gamelytic 价格表（社区数据，非实时交易行行情，数值以游戏内当前版本为准）",
   "sourceUrl": "https://forums.ea.com/discussions/simcity-buildit-en/donut-and-watch-sellers/10367230",
   "items": [
-    {"id":"metal","name":"Metal","nameZh":"金属","category":"原材料","minutes":1,"default":7,"max":10,"materials":""},
-    {"id":"wood","name":"Wood","nameZh":"木材","category":"原材料","minutes":3,"default":15,"max":20,"materials":""},
-    {"id":"plastic","name":"Plastic","nameZh":"塑料","category":"原材料","minutes":9,"default":18,"max":25,"materials":""},
-    {"id":"seeds","name":"Seeds","nameZh":"种子","category":"原材料","minutes":20,"default":22,"max":30,"materials":""},
-    {"id":"minerals","name":"Minerals","nameZh":"矿物","category":"原材料","minutes":30,"default":30,"max":40,"materials":""},
-    {"id":"chemicals","name":"Chemicals","nameZh":"化学品","category":"原材料","minutes":120,"default":45,"max":60,"materials":""},
-    {"id":"textile","name":"Textile","nameZh":"纺织品","category":"原材料","minutes":null,"default":67,"max":90,"materials":""},
-    {"id":"sugar_spice","name":"Sugar and Spice","nameZh":"糖和香料","category":"原材料","minutes":null,"default":82,"max":110,"materials":""},
-
-    {"id":"nails","name":"Nails","nameZh":"钉子","category":"建材店","minutes":7,"default":60,"max":80,"materials":"2 金属"},
-    {"id":"planks","name":"Planks","nameZh":"木板","category":"建材店","minutes":36,"default":90,"max":120,"materials":"2 木材"},
-    {"id":"bricks","name":"Bricks","nameZh":"砖块","category":"建材店","minutes":80,"default":142,"max":190,"materials":"2 矿物"},
-    {"id":"cement","name":"Cement","nameZh":"水泥","category":"建材店","minutes":230,"default":330,"max":440,"materials":"2 矿物 + 1 化学品"},
-    {"id":"glue","name":"Glue","nameZh":"胶水","category":"建材店","minutes":429,"default":330,"max":440,"materials":"2 塑料 + 1 化学品"},
-
-    {"id":"hammer","name":"Hammer","nameZh":"锤子","category":"五金店","minutes":18,"default":67,"max":90,"materials":"1 金属 + 1 木材"},
-    {"id":"measuring_tape","name":"Measuring Tape","nameZh":"卷尺","category":"五金店","minutes":30,"default":82,"max":110,"materials":"1 金属 + 1 塑料"},
-    {"id":"shovel","name":"Shovel","nameZh":"铲子","category":"五金店","minutes":43,"default":112,"max":150,"materials":"1 金属 + 1 木材 + 1 塑料"},
-    {"id":"cooking_utensils","name":"Cooking Utensils","nameZh":"厨具","category":"五金店","minutes":71,"default":187,"max":250,"materials":""},
-    {"id":"drill","name":"Drill","nameZh":"电钻","category":"五金店","minutes":500,"default":442,"max":590,"materials":""},
-
-    {"id":"vegetables","name":"Vegetables","nameZh":"蔬菜","category":"农贸市场","minutes":60,"default":120,"max":160,"materials":"2 种子"},
-    {"id":"flour_bag","name":"Flour Bag","nameZh":"面粉袋","category":"农贸市场","minutes":430,"default":427,"max":570,"materials":""},
-    {"id":"fruit_berries","name":"Fruit and Berries","nameZh":"水果和浆果","category":"农贸市场","minutes":303,"default":547,"max":730,"materials":""},
-    {"id":"cream","name":"Cream","nameZh":"奶油","category":"农贸市场","minutes":435,"default":330,"max":440,"materials":""},
-    {"id":"cheese","name":"Cheese","nameZh":"奶酪","category":"农贸市场","minutes":825,"default":495,"max":660,"materials":""},
-    {"id":"beef","name":"Beef","nameZh":"牛肉","category":"农贸市场","minutes":1230,"default":645,"max":860,"materials":""},
-
-    {"id":"chair","name":"Chair","nameZh":"椅子","category":"家具店","minutes":51,"default":225,"max":300,"materials":""},
-    {"id":"table","name":"Table","nameZh":"桌子","category":"家具店","minutes":98,"default":375,"max":500,"materials":""},
-    {"id":"home_textiles","name":"Home Textiles","nameZh":"家用纺织品","category":"家具店","minutes":465,"default":457,"max":610,"materials":""},
-    {"id":"couch","name":"Couch","nameZh":"沙发","category":"家具店","minutes":1619,"default":1357,"max":1810,"materials":""},
-
-    {"id":"grass","name":"Grass","nameZh":"草皮","category":"园艺店","minutes":93,"default":232,"max":310,"materials":""},
-    {"id":"tree_sapling","name":"Tree Sapling","nameZh":"树苗","category":"园艺店","minutes":173,"default":315,"max":420,"materials":""},
-    {"id":"garden_furniture","name":"Garden Furniture","nameZh":"花园家具","category":"园艺店","minutes":585,"default":615,"max":820,"materials":""},
-    {"id":"fire_pit","name":"Fire Pit","nameZh":"火坑","category":"园艺店","minutes":903,"default":1305,"max":1740,"materials":""},
-    {"id":"garden_gnomes","name":"Garden Gnomes","nameZh":"花园矮人","category":"园艺店","minutes":979,"default":1200,"max":1600,"materials":""},
-
-    {"id":"donut","name":"Donut","nameZh":"甜甜圈","category":"甜甜圈店","minutes":715,"default":712,"max":950,"materials":""},
-    {"id":"green_smoothie","name":"Green Smoothie","nameZh":"绿色冰沙","category":"甜甜圈店","minutes":453,"default":862,"max":1150,"materials":""},
-    {"id":"bread_roll","name":"Bread Roll","nameZh":"面包卷","category":"甜甜圈店","minutes":1355,"default":1380,"max":1840,"materials":""},
-    {"id":"cherry_cheesecake","name":"Cherry Cheesecake","nameZh":"樱桃芝士蛋糕","category":"甜甜圈店","minutes":1648,"default":1680,"max":2240,"materials":""},
-    {"id":"frozen_yogurt","name":"Frozen Yogurt","nameZh":"冻酸奶","category":"甜甜圈店","minutes":1218,"default":1312,"max":1750,"materials":""},
-
-    {"id":"cap","name":"Cap","nameZh":"帽子","category":"服装店","minutes":450,"default":450,"max":600,"materials":""},
-    {"id":"shoes","name":"Shoes","nameZh":"鞋子","category":"服装店","minutes":873,"default":735,"max":980,"materials":""},
-    {"id":"watch","name":"Watch","nameZh":"手表","category":"服装店","minutes":528,"default":435,"max":580,"materials":""},
-    {"id":"business_suits","name":"Business Suits","nameZh":"西装","category":"服装店","minutes":1209,"default":877,"max":1170,"materials":""},
-
-    {"id":"ice_cream_sandwich","name":"Ice Cream Sandwich","nameZh":"冰淇淋三明治","category":"快餐店","minutes":1804,"default":1920,"max":2560,"materials":""},
-    {"id":"pizza","name":"Pizza","nameZh":"披萨","category":"快餐店","minutes":2509,"default":1920,"max":2560,"materials":""},
-    {"id":"burger","name":"Burgers","nameZh":"汉堡","category":"快餐店","minutes":2859,"default":2715,"max":3620,"materials":""},
-    {"id":"cheese_fries","name":"Cheese Fries","nameZh":"芝士薯条","category":"快餐店","minutes":905,"default":787,"max":1050,"materials":""},
-    {"id":"lemonade","name":"Lemonade Bottle","nameZh":"柠檬水","category":"快餐店","minutes":1443,"default":1267,"max":1690,"materials":""},
-
-    {"id":"bbq_grill","name":"BBQ Grill","nameZh":"烧烤架","category":"家电店","minutes":239,"default":397,"max":530,"materials":""},
-    {"id":"refrigerator","name":"Refrigerator","nameZh":"冰箱","category":"家电店","minutes":1308,"default":795,"max":1060,"materials":""},
-    {"id":"lighting_system","name":"Lighting System","nameZh":"照明系统","category":"家电店","minutes":945,"default":667,"max":890,"materials":""},
-    {"id":"tv","name":"TV","nameZh":"电视","category":"家电店","minutes":1608,"default":960,"max":1280,"materials":""},
-
-    {"id":"storage_camera","name":"Storage Camera","nameZh":"仓库相机","category":"扩容与特殊","minutes":null,"default":487,"max":650,"materials":""},
-    {"id":"storage_lock","name":"Storage Lock","nameZh":"仓库锁","category":"扩容与特殊","minutes":null,"default":487,"max":650,"materials":""},
-    {"id":"storage_bars","name":"Storage Bars","nameZh":"仓库栏杆","category":"扩容与特殊","minutes":null,"default":487,"max":650,"materials":""},
-    {"id":"dozer_blade","name":"Dozer Blade","nameZh":"推土机铲刀","category":"扩容与特殊","minutes":null,"default":600,"max":800,"materials":""},
-    {"id":"dozer_exhaust","name":"Dozer Exhaust","nameZh":"推土机排气管","category":"扩容与特殊","minutes":null,"default":600,"max":800,"materials":""},
-    {"id":"dozer_wheel","name":"Dozer Wheel","nameZh":"推土机车轮","category":"扩容与特殊","minutes":null,"default":600,"max":800,"materials":""},
-    {"id":"vu_remote","name":"Vu's Remote","nameZh":"Vu 遥控器","category":"扩容与特殊","minutes":null,"default":375,"max":500,"materials":""},
-    {"id":"vu_battery","name":"Vu's Battery","nameZh":"Vu 电池","category":"扩容与特殊","minutes":null,"default":375,"max":500,"materials":""},
-    {"id":"vu_gloves","name":"Vu's Gloves","nameZh":"Vu 手套","category":"扩容与特殊","minutes":null,"default":375,"max":500,"materials":""}
-  ]
+    {
+      "id": "metal",
+      "name": "Metal",
+      "nameZh": "金属",
+      "category": "原材料",
+      "minutes": 1,
+      "default": 7,
+      "max": 10,
+      "materials": ""
+    },
+    {
+      "id": "wood",
+      "name": "Wood",
+      "nameZh": "木材",
+      "category": "原材料",
+      "minutes": 3,
+      "default": 15,
+      "max": 20,
+      "materials": ""
+    },
+    {
+      "id": "plastic",
+      "name": "Plastic",
+      "nameZh": "塑料",
+      "category": "原材料",
+      "minutes": 9,
+      "default": 18,
+      "max": 25,
+      "materials": ""
+    },
+    {
+      "id": "seeds",
+      "name": "Seeds",
+      "nameZh": "种子",
+      "category": "原材料",
+      "minutes": 20,
+      "default": 22,
+      "max": 30,
+      "materials": ""
+    },
+    {
+      "id": "minerals",
+      "name": "Minerals",
+      "nameZh": "矿物",
+      "category": "原材料",
+      "minutes": 30,
+      "default": 30,
+      "max": 40,
+      "materials": ""
+    },
+    {
+      "id": "chemicals",
+      "name": "Chemicals",
+      "nameZh": "化学品",
+      "category": "原材料",
+      "minutes": 120,
+      "default": 45,
+      "max": 60,
+      "materials": ""
+    },
+    {
+      "id": "textile",
+      "name": "Textile",
+      "nameZh": "纺织品",
+      "category": "原材料",
+      "minutes": 180,
+      "default": 67,
+      "max": 90,
+      "materials": ""
+    },
+    {
+      "id": "sugar_spice",
+      "name": "Sugar and Spice",
+      "nameZh": "糖和香料",
+      "category": "原材料",
+      "minutes": 240,
+      "default": 82,
+      "max": 110,
+      "materials": ""
+    },
+    {
+      "id": "nails",
+      "name": "Nails",
+      "nameZh": "钉子",
+      "category": "建材店",
+      "minutes": 5,
+      "default": 60,
+      "max": 80,
+      "materials": "2 金属"
+    },
+    {
+      "id": "planks",
+      "name": "Planks",
+      "nameZh": "木板",
+      "category": "建材店",
+      "minutes": 30,
+      "default": 90,
+      "max": 120,
+      "materials": "2 木材"
+    },
+    {
+      "id": "bricks",
+      "name": "Bricks",
+      "nameZh": "砖块",
+      "category": "建材店",
+      "minutes": 20,
+      "default": 142,
+      "max": 190,
+      "materials": "2 矿物"
+    },
+    {
+      "id": "cement",
+      "name": "Cement",
+      "nameZh": "水泥",
+      "category": "建材店",
+      "minutes": 50,
+      "default": 330,
+      "max": 440,
+      "materials": "2 矿物 + 1 化学品"
+    },
+    {
+      "id": "glue",
+      "name": "Glue",
+      "nameZh": "胶水",
+      "category": "建材店",
+      "minutes": 60,
+      "default": 330,
+      "max": 440,
+      "materials": "2 塑料 + 1 化学品"
+    },
+    {
+      "id": "hammer",
+      "name": "Hammer",
+      "nameZh": "锤子",
+      "category": "五金店",
+      "minutes": 14,
+      "default": 67,
+      "max": 90,
+      "materials": "1 金属 + 1 木材"
+    },
+    {
+      "id": "measuring_tape",
+      "name": "Measuring Tape",
+      "nameZh": "卷尺",
+      "category": "五金店",
+      "minutes": 20,
+      "default": 82,
+      "max": 110,
+      "materials": "1 金属 + 1 塑料"
+    },
+    {
+      "id": "shovel",
+      "name": "Shovel",
+      "nameZh": "铲子",
+      "category": "五金店",
+      "minutes": 30,
+      "default": 112,
+      "max": 150,
+      "materials": "1 金属 + 1 木材 + 1 塑料"
+    },
+    {
+      "id": "cooking_utensils",
+      "name": "Cooking Utensils",
+      "nameZh": "厨具",
+      "category": "五金店",
+      "minutes": 45,
+      "default": 187,
+      "max": 250,
+      "materials": ""
+    },
+    {
+      "id": "drill",
+      "name": "Drill",
+      "nameZh": "电钻",
+      "category": "五金店",
+      "minutes": 120,
+      "default": 442,
+      "max": 590,
+      "materials": ""
+    },
+    {
+      "id": "vegetables",
+      "name": "Vegetables",
+      "nameZh": "蔬菜",
+      "category": "农贸市场",
+      "minutes": 20,
+      "default": 120,
+      "max": 160,
+      "materials": "2 种子"
+    },
+    {
+      "id": "flour_bag",
+      "name": "Flour Bag",
+      "nameZh": "面粉袋",
+      "category": "农贸市场",
+      "minutes": 30,
+      "default": 427,
+      "max": 570,
+      "materials": ""
+    },
+    {
+      "id": "fruit_berries",
+      "name": "Fruit and Berries",
+      "nameZh": "水果和浆果",
+      "category": "农贸市场",
+      "minutes": 90,
+      "default": 547,
+      "max": 730,
+      "materials": ""
+    },
+    {
+      "id": "cream",
+      "name": "Cream",
+      "nameZh": "奶油",
+      "category": "农贸市场",
+      "minutes": 75,
+      "default": 330,
+      "max": 440,
+      "materials": ""
+    },
+    {
+      "id": "cheese",
+      "name": "Cheese",
+      "nameZh": "奶酪",
+      "category": "农贸市场",
+      "minutes": 105,
+      "default": 495,
+      "max": 660,
+      "materials": ""
+    },
+    {
+      "id": "beef",
+      "name": "Beef",
+      "nameZh": "牛肉",
+      "category": "农贸市场",
+      "minutes": 150,
+      "default": 645,
+      "max": 860,
+      "materials": ""
+    },
+    {
+      "id": "chair",
+      "name": "Chair",
+      "nameZh": "椅子",
+      "category": "家具店",
+      "minutes": 20,
+      "default": 225,
+      "max": 300,
+      "materials": ""
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "nameZh": "桌子",
+      "category": "家具店",
+      "minutes": 30,
+      "default": 375,
+      "max": 500,
+      "materials": ""
+    },
+    {
+      "id": "home_textiles",
+      "name": "Home Textiles",
+      "nameZh": "家用纺织品",
+      "category": "家具店",
+      "minutes": 75,
+      "default": 457,
+      "max": 610,
+      "materials": ""
+    },
+    {
+      "id": "couch",
+      "name": "Couch",
+      "nameZh": "沙发",
+      "category": "家具店",
+      "minutes": 150,
+      "default": 1357,
+      "max": 1810,
+      "materials": ""
+    },
+    {
+      "id": "grass",
+      "name": "Grass",
+      "nameZh": "草皮",
+      "category": "园艺店",
+      "minutes": 30,
+      "default": 232,
+      "max": 310,
+      "materials": ""
+    },
+    {
+      "id": "tree_sapling",
+      "name": "Tree Sapling",
+      "nameZh": "树苗",
+      "category": "园艺店",
+      "minutes": 90,
+      "default": 315,
+      "max": 420,
+      "materials": ""
+    },
+    {
+      "id": "garden_furniture",
+      "name": "Garden Furniture",
+      "nameZh": "花园家具",
+      "category": "园艺店",
+      "minutes": 135,
+      "default": 615,
+      "max": 820,
+      "materials": ""
+    },
+    {
+      "id": "fire_pit",
+      "name": "Fire Pit",
+      "nameZh": "火坑",
+      "category": "园艺店",
+      "minutes": 240,
+      "default": 1305,
+      "max": 1740,
+      "materials": ""
+    },
+    {
+      "id": "garden_gnomes",
+      "name": "Garden Gnomes",
+      "nameZh": "花园矮人",
+      "category": "园艺店",
+      "minutes": 90,
+      "default": 1200,
+      "max": 1600,
+      "materials": ""
+    },
+    {
+      "id": "donut",
+      "name": "Donut",
+      "nameZh": "甜甜圈",
+      "category": "甜甜圈店",
+      "minutes": 45,
+      "default": 712,
+      "max": 950,
+      "materials": ""
+    },
+    {
+      "id": "green_smoothie",
+      "name": "Green Smoothie",
+      "nameZh": "绿色冰沙",
+      "category": "甜甜圈店",
+      "minutes": 30,
+      "default": 862,
+      "max": 1150,
+      "materials": ""
+    },
+    {
+      "id": "bread_roll",
+      "name": "Bread Roll",
+      "nameZh": "面包卷",
+      "category": "甜甜圈店",
+      "minutes": 60,
+      "default": 1380,
+      "max": 1840,
+      "materials": ""
+    },
+    {
+      "id": "cherry_cheesecake",
+      "name": "Cherry Cheesecake",
+      "nameZh": "樱桃芝士蛋糕",
+      "category": "甜甜圈店",
+      "minutes": 90,
+      "default": 1680,
+      "max": 2240,
+      "materials": ""
+    },
+    {
+      "id": "frozen_yogurt",
+      "name": "Frozen Yogurt",
+      "nameZh": "冻酸奶",
+      "category": "甜甜圈店",
+      "minutes": 240,
+      "default": 1312,
+      "max": 1750,
+      "materials": ""
+    },
+    {
+      "id": "cap",
+      "name": "Cap",
+      "nameZh": "帽子",
+      "category": "服装店",
+      "minutes": 60,
+      "default": 450,
+      "max": 600,
+      "materials": ""
+    },
+    {
+      "id": "shoes",
+      "name": "Shoes",
+      "nameZh": "鞋子",
+      "category": "服装店",
+      "minutes": 75,
+      "default": 735,
+      "max": 980,
+      "materials": ""
+    },
+    {
+      "id": "watch",
+      "name": "Watch",
+      "nameZh": "手表",
+      "category": "服装店",
+      "minutes": 90,
+      "default": 435,
+      "max": 580,
+      "materials": ""
+    },
+    {
+      "id": "business_suits",
+      "name": "Business Suits",
+      "nameZh": "西装",
+      "category": "服装店",
+      "minutes": 210,
+      "default": 877,
+      "max": 1170,
+      "materials": ""
+    },
+    {
+      "id": "ice_cream_sandwich",
+      "name": "Ice Cream Sandwich",
+      "nameZh": "冰淇淋三明治",
+      "category": "快餐店",
+      "minutes": 14,
+      "default": 1920,
+      "max": 2560,
+      "materials": ""
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza",
+      "nameZh": "披萨",
+      "category": "快餐店",
+      "minutes": 24,
+      "default": 1920,
+      "max": 2560,
+      "materials": ""
+    },
+    {
+      "id": "burger",
+      "name": "Burgers",
+      "nameZh": "汉堡",
+      "category": "快餐店",
+      "minutes": 35,
+      "default": 2715,
+      "max": 3620,
+      "materials": ""
+    },
+    {
+      "id": "cheese_fries",
+      "name": "Cheese Fries",
+      "nameZh": "芝士薯条",
+      "category": "快餐店",
+      "minutes": 20,
+      "default": 787,
+      "max": 1050,
+      "materials": ""
+    },
+    {
+      "id": "lemonade",
+      "name": "Lemonade Bottle",
+      "nameZh": "柠檬水",
+      "category": "快餐店",
+      "minutes": 60,
+      "default": 1267,
+      "max": 1690,
+      "materials": ""
+    },
+    {
+      "id": "bbq_grill",
+      "name": "BBQ Grill",
+      "nameZh": "烧烤架",
+      "category": "家电店",
+      "minutes": 165,
+      "default": 397,
+      "max": 530,
+      "materials": ""
+    },
+    {
+      "id": "refrigerator",
+      "name": "Refrigerator",
+      "nameZh": "冰箱",
+      "category": "家电店",
+      "minutes": 210,
+      "default": 795,
+      "max": 1060,
+      "materials": ""
+    },
+    {
+      "id": "lighting_system",
+      "name": "Lighting System",
+      "nameZh": "照明系统",
+      "category": "家电店",
+      "minutes": 105,
+      "default": 667,
+      "max": 890,
+      "materials": ""
+    },
+    {
+      "id": "tv",
+      "name": "TV",
+      "nameZh": "电视",
+      "category": "家电店",
+      "minutes": 150,
+      "default": 960,
+      "max": 1280,
+      "materials": ""
+    },
+    {
+      "id": "storage_camera",
+      "name": "Storage Camera",
+      "nameZh": "仓库相机",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 487,
+      "max": 650,
+      "materials": ""
+    },
+    {
+      "id": "storage_lock",
+      "name": "Storage Lock",
+      "nameZh": "仓库锁",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 487,
+      "max": 650,
+      "materials": ""
+    },
+    {
+      "id": "storage_bars",
+      "name": "Storage Bars",
+      "nameZh": "仓库栏杆",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 487,
+      "max": 650,
+      "materials": ""
+    },
+    {
+      "id": "dozer_blade",
+      "name": "Dozer Blade",
+      "nameZh": "推土机铲刀",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 600,
+      "max": 800,
+      "materials": ""
+    },
+    {
+      "id": "dozer_exhaust",
+      "name": "Dozer Exhaust",
+      "nameZh": "推土机排气管",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 600,
+      "max": 800,
+      "materials": ""
+    },
+    {
+      "id": "dozer_wheel",
+      "name": "Dozer Wheel",
+      "nameZh": "推土机车轮",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 600,
+      "max": 800,
+      "materials": ""
+    },
+    {
+      "id": "vu_remote",
+      "name": "Vu's Remote",
+      "nameZh": "Vu 遥控器",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 375,
+      "max": 500,
+      "materials": ""
+    },
+    {
+      "id": "vu_battery",
+      "name": "Vu's Battery",
+      "nameZh": "Vu 电池",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 375,
+      "max": 500,
+      "materials": ""
+    },
+    {
+      "id": "vu_gloves",
+      "name": "Vu's Gloves",
+      "nameZh": "Vu 手套",
+      "category": "扩容与特殊",
+      "minutes": null,
+      "default": 375,
+      "max": 500,
+      "materials": ""
+    }
+  ],
+  "timeNote": "minutes 为该物品在对应商店的单件生产时间（不含原材料制备）；稀有扩容/灾难道具无生产时间。"
 }

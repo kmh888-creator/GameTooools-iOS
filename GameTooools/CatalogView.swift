@@ -112,7 +112,7 @@ struct CatalogView: View {
 
             if let updated = store.catalog?.updated {
                 Section {
-                    Text("社区整理的默认价 / 最高限价，非实时交易行挂单，以游戏内当前版本为准。更新于 \(updated)")
+                    Text("价格为社区整理的默认价 / 最高限价，非实时交易行挂单；生产时间为单件制作时长，不含原材料制备，以游戏内当前版本为准。更新于 \(updated)")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
@@ -171,8 +171,15 @@ private struct CatalogRow: View {
             "默认 \(item.defaultPrice.map(String.init) ?? "—")",
             "最高 \(item.maxPrice.map(String.init) ?? "—")"
         ]
-        if let minutes = item.minutes { parts.append("\(minutes)分") }
+        if let minutes = item.minutes { parts.append("生产 \(Self.formatMinutes(minutes))") }
         return parts.joined(separator: " · ")
+    }
+
+    fileprivate static func formatMinutes(_ minutes: Int) -> String {
+        if minutes < 60 { return "\(minutes)分" }
+        let h = minutes / 60
+        let m = minutes % 60
+        return m == 0 ? "\(h)小时" : "\(h)小时\(m)分"
     }
 }
 
@@ -186,7 +193,7 @@ private struct CatalogDetailView: View {
                 LabeledContent("默认价", value: item.defaultPrice.map(String.init) ?? "—")
                 LabeledContent("最高限价", value: item.maxPrice.map(String.init) ?? "—")
                 if let minutes = item.minutes {
-                    LabeledContent("参考耗时", value: "\(minutes) 分钟")
+                    LabeledContent("生产时间", value: CatalogRow.formatMinutes(minutes))
                 }
             }
             Section("分类与材料") {
