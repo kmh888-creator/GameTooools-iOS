@@ -1,18 +1,20 @@
 import SwiftUI
 import UIKit
+import SafariServices
 
 private enum WikiMode: String {
     case wiki
     case video
 }
 
-private struct OpenURL: Identifiable {
+/// 应用内 Safari（SFSafariViewController）需要 URL 作为全屏 cover 的 item。
+private struct SafariItem: Identifiable {
     let id = UUID()
-    let url: String
+    let url: URL
 }
 
 /// 「百科与攻略」：右上角在百科条目与实时视频攻略之间切换；
-/// 视频点击直接用 Safari 打开官方网页；YouTube 需可访问其官网的网络并先提示。
+/// 视频源可在右上角切换 B站 / YouTube，YouTube 需境外网络并先提示。
 struct WikiView: View {
     @ObservedObject var store: WikiStore
     @StateObject private var videoStore = VideoStore()
@@ -20,7 +22,7 @@ struct WikiView: View {
     @State private var mode: WikiMode = .wiki
     @State private var query = ""
     @State private var selectedCategory: String?
-    @State private var openURL: OpenURL?
+    @State private var safariItem: SafariItem?
     @State private var showYtAlert = false
     @State private var ytConfirmed = false
 
@@ -53,8 +55,8 @@ struct WikiView: View {
             if mode == .video {
                 VideoFeedView(
                     store: videoStore,
-                    onOpenVideo: { item in openInSafari(item.url) },
-                    onOpenURL: { url in openInSafari(url) }
+                    onOpenVideo: { item in openInAppSafari(item.url) },
+                    onOpenURL: { url in openInAppSafari(url) }
                 )
             } else if store.loading && store.doc == nil {
                 ProgressView("正在载入百科…")
@@ -115,10 +117,11 @@ struct WikiView: View {
                 videoStore.selectPlatform(.youtube)
             }
         } message: {
-            Text("YouTube 网页需要在可访问境外网络的环境下打开；当前网络可能无法访问。是否仍要切换？")
+            Text("YouTube 数据源与封面需要在可访问境外网络的环境下加载，当前网络可能无法显示内容。是否仍要切换？")
         }
-        .sheet(item: $openURL) { box in
-            BrowserScreen(urlString: box.url) { openURL = nil }
+        .fullScreenCover(item: $safariItem) { item in
+            InAppSafariView(url: item.url)
+                .ignoresSafeArea()
         }
         .onChange(of: categories) { _, newValue in
             if let selected = selectedCategory, !newValue.contains(selected) {
@@ -127,9 +130,10 @@ struct WikiView: View {
         }
     }
 
-    private func openInSafari(_ urlString: String) {
+    /// 在应用内用 Safari 打开（SFSafariViewController），不跳出到 Safari App。
+    private func openInAppSafari(_ urlString: String) {
         guard let url = URL(string: urlString) else { return }
-        UIApplication.shared.open(url)
+        safariItem = SafariItem(url: url)
     }
 
     private var wikiContent: some View {
@@ -290,4 +294,21 @@ private struct WikiDetailView: View {
         .navigationTitle(entry.title)
         .navigationBarTitleDisplayMode(.inline)
     }
+}
+
+/// 应用内 Safari：系统原生 SFSafariViewController，页面内呈现、带完整工具栏。
+struct InAppSafariView: UIViewControllerRepresentable {
+    let url: URL
+
+    func makeUIViewController(context: Context) -> SFSafariViewController {
+        let config = SFSafariViewController.Configuration()
+        config.entersReaderIfAvailable = false
+        config.barCollapsingEnabled = true
+        let controller = SFSafariViewController(url: url, configuration: config)
+        controller.preferredControlTintColor = UIColor(named: "AccentColor") ?? .systemBlue
+        controller.dismissButtonStyle = .close
+        return controller
+    }
+
+    func updateUIViewController(_ controller: SFSafariViewController, context: Context) {}
 }
